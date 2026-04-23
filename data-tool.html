@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>EduConnect · Data Selection Tool</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .site-header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03), 0 1px 2px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(2px);
+            background: rgba(255,255,255,0.96);
+        }
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 1rem 0;
+            gap: 1rem;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.6rem;
+            letter-spacing: -0.5px;
+            color: #1e3a8a;
+        }
+        .logo i { font-size: 2rem; color: #3b82f6; }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            font-weight: 500;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #1e293b;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover, .nav-links a.active { color: #3b82f6; }
+        .search-bar {
+            display: flex;
+            background: #f1f5f9;
+            border-radius: 60px;
+            padding: 0.45rem 0.8rem;
+            align-items: center;
+            gap: 8px;
+        }
+        .search-bar input {
+            border: none;
+            background: transparent;
+            padding: 0.4rem 0;
+            font-size: 0.9rem;
+            outline: none;
+            width: 180px;
+        }
+        .search-bar button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #475569;
+        }
+        section { padding: 3rem 0; }
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .page-subhead {
+            font-size: 1.2rem;
+            color: #475569;
+            margin-bottom: 2rem;
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+            margin-bottom: 2rem;
+        }
+        .dashboard-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.8rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 4px rgba(0,0,0,0.05);
+            border: 1px solid #eef2ff;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        .filter-btn {
+            background: #f1f5f9;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .filter-btn.active {
+            background: #3b82f6;
+            color: white;
+        }
+        .filter-btn:hover { background: #e2e8f0; }
+        .filter-btn.active:hover { background: #2563eb; }
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .stat-box {
+            text-align: center;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 16px;
+        }
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+        .stat-label {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+        .btn {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #3b82f6;
+            color: #3b82f6;
+        }
+        .btn:hover { background: #2563eb; }
+        .insight-box {
+            background: linear-gradient(135deg, #eef2ff 0%, #ffffff 100%);
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border: 1px solid #e2e8f0;
+        }
+        .footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 2.5rem 0;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .trend-up { color: #10b981; }
+        .trend-down { color: #ef4444; }
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; align-items: stretch; }
+            .nav-links { justify-content: center; }
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .page-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <i class="fas fa-chalkboard-user"></i>
+                <span>EduConnect</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="resources.html">Resource Library</a>
+                <a href="forum.html">Teacher Forum</a>
+                <a href="curriculum.html">Curriculum Hub</a>
+                <a href="data-tool.html" class="active">Data Tool</a>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Search district, TS#...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <section>
+            <h1 class="page-title">
+                <i class="fas fa-chart-line" style="color: #3b82f6;"></i>
+                Data Selection Tool
+            </h1>
+            <p class="page-subhead">Analyze district performance data to inform instructional decisions and identify focus areas.</p>
+            
+            <!-- Region Filters -->
+            <div class="filters">
+                <button class="filter-btn active" data-region="national">📊 National Overview</button>
+                <button class="filter-btn" data-region="rural">🌾 Rural Districts</button>
+                <button class="filter-btn" data-region="urban">🏙️ Urban Underserved</button>
+                <button class="filter-btn" data-region="coastal">🌊 Coastal Region</button>
+                <button class="filter-btn" data-region="northern">⛰️ Northern Region</button>
+            </div>
+            
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Main Chart Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-chart-bar" style="color: #3b82f6;"></i> Performance by Subject</h3>
+                        <select id="chartTypeSelect" class="filter-btn" style="padding: 0.4rem 1rem;">
+                            <option value="bar">Bar Chart</option>
+                            <option value="line">Line Chart</option>
+                            <option value="radar">Radar Chart</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Statistics Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-calculator"></i> Key Metrics</h3>
+                        <span class="badge" style="background: #e0e7ff; padding: 0.3rem 1rem;">2025 Data</span>
+                    </div>
+                    <div class="stats-grid" id="statsGrid">
+                        <!-- Populated by JS -->
+                    </div>
+                    <div style="margin-top: 1.5rem;">
+                        <h4 style="margin-bottom: 0.75rem;"><i class="fas fa-trophy" style="color: #f59e0b;"></i> Top Performing Subjects</h4>
+                        <div id="topSubjects"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Detailed Data Table -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-table"></i> Detailed Performance Data</h3>
+                    <button class="btn-outline btn" onclick="alert('📥 Exporting data as CSV...')">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table id="dataTable">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Score (%)</th>
+                                <th>vs National Avg</th>
+                                <th>Trend</th>
+                                <th>Focus Areas</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Insights Box -->
+            <div class="insight-box">
+                <h3 style="display: flex; align-items: center; gap: 8px; margin-bottom: 1rem;">
+                    <i class="fas fa-lightbulb" style="color: #f59e0b;"></i> 
+                    AI-Generated Insights
+                </h3>
+                <div id="insightsContent">
+                    <p>📈 Mathematics shows strongest performance nationally at 78%.</p>
+                    <p>🎯 STEM Integration is the key growth area - up 12% from previous year.</p>
+                    <p>📚 Recommended focus: Literacy programs in rural districts show highest impact potential.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2025 EduConnect — Bridging Gaps, Empowering Educators.  |  Data-driven instruction for every classroom.</p>
+        <p style="margin-top: 0.5rem;"><i class="fas fa-database"></i> Updated daily · TS# tracking enabled for all districts</p>
+    </div>
+</footer>
+
+<script>
+    // Extended Dataset
+    const datasetMap = {
+        national: [78, 65, 82, 71, 59, 88, 73, 68],
+        rural: [62, 54, 70, 58, 44, 76, 59, 55],
+        urban: [81, 70, 85, 74, 63, 84, 77, 72],
+        coastal: [74, 68, 79, 69, 55, 81, 71, 67],
+        northern: [69, 61, 75, 65, 51, 73, 64, 60]
+    };
+    
+    const subjects = ["Mathematics", "Science", "English", "Social Studies", "STEM Integration", "Literacy", "History", "Geography"];
+    const nationalAvg = datasetMap.national;
+    
+    let performanceChart;
+    let currentRegion = 'national';
+    
+    function calculateStats(data) {
+        const avg = data.reduce((a, b) => a + b, 0) / data.length;
+        const max = Math.max(...data);
+        const min = Math.min(...data);
+        return { avg: avg.toFixed(1), max, min };
+    }
+    
+    function updateStats(region) {
+        const data = datasetMap[region];
+        const stats = calculateStats(data);
+        const statsGrid = document.getElementById('statsGrid');
+        
+        statsGrid.innerHTML = `
+            <div class="stat-box">
+                <div class="stat-value">${stats.avg}%</div>
+                <div class="stat-label">Average Score</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">${stats.max}%</div>
+                <div class="stat-label">Highest Subject</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">${stats.min}%</div>
+                <div class="stat-label">Needs Improvement</div>
+            </div>
+        `;
+        
+        // Top subjects
+        const topSubjectsDiv = document.getElementById('topSubjects');
+        const subjectScores = subjects.map((s, i) => ({ subject: s, score: data[i] }));
+        subjectScores.sort((a, b) => b.score - a.score);
+        const top3 = subjectScores.slice(0, 3);
+        
+        topSubjectsDiv.innerHTML = top3.map((s, i) => `
+            <div style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #eef2ff;">
+                <span>${i+1}. ${s.subject}</span>
+                <strong style="color: #1e3a8a;">${s.score}%</strong>
+            </div>
+        `).join('');
+    }
+    
+    function updateTable(region) {
+        const data = datasetMap[region];
+        const tbody = document.getElementById('tableBody');
+        
+        tbody.innerHTML = subjects.map((subject, i) => {
+            const score = data[i];
+            const vsNational = score - nationalAvg[i];
+            const trend = vsNational > 0 ? 'trend-up' : (vsNational < 0 ? 'trend-down' : '');
+            const trendIcon = vsNational > 0 ? '↑' : (vsNational < 0 ? '↓' : '→');
+            
+            let focusArea = '';
+            if (score < 65) focusArea = 'High Priority';
+            else if (score < 75) focusArea = 'Monitor';
+            else focusArea = 'Maintain';
+            
+            return `
+                <tr>
+                    <td><strong>${subject}</strong></td>
+                    <td>${score}%</td>
+                    <td class="${trend}">${trendIcon} ${Math.abs(vsNational).toFixed(1)}%</td>
+                    <td>${vsNational > 0 ? 'Improving' : 'Declining'}</td>
+                    <td><span class="badge" style="background: ${score < 65 ? '#fee2e2' : '#e0e7ff'}; color: ${score < 65 ? '#991b1b' : '#1e3a8a'};">${focusArea}</span></td>
+                </tr>
+            `;
+        }).join('');
+    }
+    
+    function updateChart(region, chartType = 'bar') {
+        const data = datasetMap[region];
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        
+        if (performanceChart) {
+            performanceChart.destroy();
+        }
+        
+        performanceChart = new Chart(ctx, {
+            type: chartType,
+            data: {
+                labels: subjects,
+                datasets: [{
+                    label: `${region.toUpperCase()} Performance`,
+                    data: data,
+                    backgroundColor: 'rgba(59, 130, 246, 0.7)',
+                    borderColor: '#3b82f6',
+                    borderWidth: 2,
+                    borderRadius: 8,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top' },
+                    tooltip: { 
+                        callbacks: { 
+                            label: (ctx) => `Score: ${ctx.raw}%` 
+                        } 
+                    }
+                },
+                scales: {
+                    y: { 
+                        beginAtZero: true,
+                        max: 100,
+                        title: { display: true, text: 'Achievement (%)' }
+                    }
+                }
+            }
+        });
+    }
+    
+    function updateInsights(region) {
+        const data = datasetMap[region];
+        const insightsDiv = document.getElementById('insightsContent');
+        const avg = (data.reduce((a, b) => a + b, 0) / data.length).toFixed(1);
+        const maxSubject = subjects[data.indexOf(Math.max(...data))];
+        const minSubject = subjects[data.indexOf(Math.min(...data))];
+        
+        let regionSpecific = '';
+        if (region === 'rural') {
+            regionSpecific = '🌾 Rural districts show 15% gap in STEM Integration - targeted support recommended.';
+        } else if (region === 'urban') {
+            regionSpecific = '🏙️ Urban underserved schools excel in Literacy (84%) but need Math support.';
+        } else if (region === 'coastal') {
+            regionSpecific = '🌊 Coastal region shows strong Science performance, leverage for STEM programs.';
+        } else {
+            regionSpecific = '📊 National trends show consistent improvement in STEM Integration (+12% YoY).';
+        }
+        
+        insightsDiv.innerHTML = `
+            <p><strong>${region.toUpperCase()} Region Summary:</strong> Average performance is ${avg}%.</p>
+            <p>✅ Strongest in: ${maxSubject} (${Math.max(...data)}%)</p>
+            <p>⚠️ Needs focus: ${minSubject} (${Math.min(...data)}%)</p>
+            <p>${regionSpecific}</p>
+            <p>💡 Recommendation: ${minSubject === 'STEM Integration' ? 'Increase hands-on activities' : 'Implement peer tutoring and additional practice materials'}.</p>
+        `;
+    }
+    
+    // Event Listeners
+    document.querySelectorAll('.filter-btn[data-region]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn[data-region]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const region = btn.dataset.region;
+            currentRegion = region;
+            const chartType = document.getElementById('chartTypeSelect').value;
+            updateChart(region, chartType);
+            updateStats(region);
+            updateTable(region);
+            updateInsights(region);
+        });
+    });
+    
+    document.getElementById('chartTypeSelect').addEventListener('change', (e) => {
+        updateChart(currentRegion, e.target.value);
+    });
+    
+    // Initialize
+    updateChart('national', 'bar');
+    updateStats('national');
+    updateTable('national');
+    updateInsights('national');
+</script>
+
+</body>
+</html>

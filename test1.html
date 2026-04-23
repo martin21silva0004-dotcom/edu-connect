@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>EduConnect - Empowering Teachers, Enhancing Learning</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Chart.js CDN for data dashboard -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fb;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+
+        /* container utility */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        /* header & navigation */
+        .site-header {
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(2px);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03), 0 4px 12px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #eef2f6;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 0.9rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.6rem;
+            letter-spacing: -0.3px;
+            color: #0f3b5f;
+        }
+        .logo i {
+            font-size: 1.9rem;
+            color: #2c7da0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            font-weight: 500;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            transition: 0.2s;
+            font-size: 0.95rem;
+            padding: 0.3rem 0;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #2c7da0;
+            border-bottom-color: #2c7da0;
+        }
+
+        .search-bar {
+            display: flex;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 48px;
+            padding: 0.45rem 1rem;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+        .search-bar input {
+            border: none;
+            background: transparent;
+            padding: 0.4rem 0;
+            font-size: 0.85rem;
+            outline: none;
+            width: 180px;
+        }
+        .search-bar button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #5b6e8c;
+        }
+
+        /* buttons & badges */
+        .btn {
+            display: inline-block;
+            background: #2c7da0;
+            color: white;
+            padding: 0.7rem 1.6rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #2c7da0;
+            color: #2c7da0;
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            background: #2c7da0;
+            color: white;
+        }
+        .btn:hover {
+            background: #1f5e7a;
+            transform: translateY(-1px);
+        }
+        .badge {
+            background: #e9f0f5;
+            color: #1f5e7a;
+            border-radius: 40px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            transition: all 0.25s;
+            border: 1px solid #eef2f8;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.08);
+            border-color: #cfdfe9;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(120deg, #f0f6fa 0%, #ffffff 100%);
+            padding: 3rem 0 3.5rem;
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+        }
+        .hero-text h1 {
+            font-size: 2.7rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #0b2b3b;
+            margin-bottom: 1rem;
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #2c4b5f;
+            max-width: 500px;
+            margin-bottom: 2rem;
+        }
+        .hero-img {
+            flex: 1;
+            text-align: center;
+        }
+        .hero-img img {
+            max-width: 100%;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+        }
+
+        /* section styling */
+        section {
+            padding: 3rem 0;
+        }
+        .section-title {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            letter-spacing: -0.3px;
+            color: #0f3b5f;
+        }
+        .tiles-grid, .strategies-grid, .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+
+        /* forum */
+        .forum-preview {
+            background: white;
+            border-radius: 28px;
+            border: 1px solid #eef2f8;
+            overflow: hidden;
+        }
+        .discussion-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid #edf2f7;
+            transition: background 0.1s;
+        }
+        .discussion-item:hover {
+            background: #fafdff;
+        }
+        .discussion-avatar {
+            width: 44px;
+            height: 44px;
+            background: #deedf4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #1f5e7a;
+        }
+
+        /* dashboard chart */
+        .dashboard-container {
+            background: white;
+            border-radius: 32px;
+            padding: 1.8rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+            border: 1px solid #eef2f8;
+        }
+        .filter-btn {
+            background: #f1f5f9;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: #2c7da0;
+            color: white;
+        }
+
+        /* profile bar */
+        .teacher-profile-mini {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border: 1px solid #eef2f8;
+        }
+        .avatar-sm {
+            width: 48px;
+            height: 48px;
+            background: #cbdde8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #1f5e7a;
+        }
+        .dropdown-select {
+            width: 100%;
+            padding: 0.6rem;
+            border-radius: 40px;
+            border: 1px solid #cbd5e1;
+            margin: 0.75rem 0;
+            font-family: inherit;
+            background: white;
+        }
+        .ts-code {
+            font-family: monospace;
+            background: #f1f5f9;
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+        }
+
+        footer {
+            background: #0b2b3b;
+            color: #cbdde8;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <i class="fas fa-chalkboard-user"></i>
+                <span>EduConnect</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="resources.html">Resource Library</a>
+                <a href="forum.html">Teacher Forum</a>
+                <a href="curriculum.html">Curriculum Hub</a>
+                <a href="data-tool.html">Data Tool</a>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="globalSearchInput" placeholder="Search materials, TS#...">
+                <button id="globalSearchBtn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- HOME PAGE CONTENT -->
+    <div class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1>Empowering Teachers, Enhancing Learning</h1>
+                <p>Bridging the educational resource gap with high-quality materials, proven strategies, and collaborative tools for remote & underserved areas.</p>
+                <a href="resources.html" class="btn">Explore Resources <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="hero-img">
+                <img src="https://placehold.co/600x400/eef2ff/2c7da0?text=Teachers+%26+Students" alt="Teachers and students">
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Resource Library Section Preview -->
+        <section id="resources">
+            <h2 class="section-title">📚 Resource Library</h2>
+            <div class="tiles-grid" id="resourceGrid">
+                <!-- Dynamic resource tiles -->
+            </div>
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <a href="resources.html" class="btn btn-outline">View All Resources <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </section>
+
+        <!-- Teaching Strategies -->
+        <section id="strategies">
+            <h2 class="section-title">🎯 Teaching Strategies</h2>
+            <div class="strategies-grid" id="strategiesGrid">
+                <!-- filled with JS -->
+            </div>
+        </section>
+
+        <!-- Teacher Forum Preview -->
+        <section id="forum">
+            <h2 class="section-title">💬 Teacher Forum</h2>
+            <div class="forum-preview" id="forumPreview">
+                <!-- dynamic forum posts -->
+            </div>
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <a href="forum.html" class="btn btn-outline">Join the Conversation <i class="fas fa-comments"></i></a>
+            </div>
+        </section>
+
+        <!-- Curriculum Support -->
+        <section id="curriculum">
+            <h2 class="section-title">📘 Curriculum Support</h2>
+            <div class="support-grid" id="curriculumGrid">
+                <!-- dynamic curriculum cards -->
+            </div>
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <a href="curriculum.html" class="btn btn-outline">Explore Curriculum Hub <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </section>
+
+        <!-- Data Tool Preview -->
+        <section id="dataTool">
+            <h2 class="section-title">📊 Data Selection Tool</h2>
+            <div class="dashboard-container">
+                <div class="filters" id="dashboardFilters">
+                    <button class="filter-btn active" data-region="national">National Overview</button>
+                    <button class="filter-btn" data-region="rural">Rural Districts</button>
+                    <button class="filter-btn" data-region="urban">Urban Underserved</button>
+                    <button class="filter-btn" data-region="coastal">Coastal Region</button>
+                </div>
+                <canvas id="performanceChart" width="400" height="200" style="max-height: 280px; width:100%"></canvas>
+                <p class="badge" style="margin-top: 1rem; display: inline-block;">📊 Data-driven insights: use filters to inform instruction</p>
+            </div>
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <a href="data-tool.html" class="btn btn-outline">View Full Dashboard <i class="fas fa-chart-line"></i></a>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2025 EduConnect — Bridging Gaps, Empowering Educators.  |  Accessible teaching for every classroom.</p>
+        <p style="margin-top: 0.5rem;"><i class="fas fa-envelope"></i> support@educonnect.org  |  Unique TS# support 24/7</p>
+    </div>
+</footer>
+
+<script>
+    // ======================== MOCK DATA ========================
+    const resourcesData = [
+        { title: "Teacher's Book (Math G7)", type: "Teacher Book", ts: "TS-MATH-421", level: "Primary", icon: "fa-book-open", downloads: 124 },
+        { title: "Learner's Book - Science", type: "Learner Book", ts: "TS-SCI-893", level: "Secondary", icon: "fa-graduation-cap", downloads: 89 },
+        { title: "STEM Charts Set", type: "Charts", ts: "TS-STEM-112", level: "All", icon: "fa-chart-simple", downloads: 212 },
+        { title: "Lesson Plan: Fractions", type: "Lesson Plan", ts: "TS-LP-045", level: "Primary", icon: "fa-file-alt", downloads: 56 },
+        { title: "Teacher's Book (Physics)", type: "Teacher Book", ts: "TS-PHY-672", level: "Secondary", icon: "fa-flask", downloads: 77 },
+        { title: "Interactive Grammar Charts", type: "Charts", ts: "TS-GRA-556", level: "Primary", icon: "fa-language", downloads: 103 }
+    ];
+
+    const strategiesData = [
+        { title: "STEM Engagement in Rural Areas", description: "Hands-on experiments using low-cost materials. Proven +34% concept retention.", tag: "Science", impact: "+34%" },
+        { title: "Blended Learning for Mathematics", description: "Flipped classroom models with offline resources. District pilot improved scores by 22%.", tag: "Math", impact: "+22%" },
+        { title: "Literacy Boost for Early Grades", description: "Phonics-based storytelling + peer tutoring. Top strategy for underserved schools.", tag: "Literacy", impact: "+28%" },
+        { title: "Formative Assessment Techniques", description: "Quick exit tickets & student self-assessment. Data shows 18% better formative outcomes.", tag: "Assessment", impact: "+18%" }
+    ];
+
+    const forumPosts = [
+        { user: "Mrs. Achieng", avatar: "MA", msg: "Used the TS-MATH-421 guide and my learners grasped fractions in one week!", likes: 34, topic: "Primary Math", replies: 7 },
+        { user: "Mr. Kamau", avatar: "MK", msg: "STEM charts transformed my lab lessons. Learners now love physics experiments.", likes: 52, topic: "Secondary STEM", replies: 12 },
+        { user: "Ms. Tendai", avatar: "MT", msg: "Blended learning strategies helped during curriculum transition. Highly recommend!", likes: 21, topic: "Curriculum Support", replies: 5 }
+    ];
+
+    const curriculumCards = [
+        { title: "New Curriculum Transition Guide", type: "Guide", icon: "fa-map", description: "Step-by-step framework for competency-based curriculum.", format: "PDF" },
+        { title: "Blended Learning Playbook", type: "Video + PDF", icon: "fa-laptop", description: "Practical integration of offline/online methods.", format: "Interactive" },
+        { title: "Teaching Aids Toolkit", type: "Toolkit", icon: "fa-toolbox", description: "DIY materials for low-resource classrooms.", format: "Printable" },
+        { title: "FAQs: Curriculum Reforms", type: "FAQ", icon: "fa-circle-question", description: "Answers to common transition questions.", format: "Reference" }
+    ];
+
+    // Chart data sets
+    const datasetMap = {
+        national: [78, 65, 82, 71, 59, 88],
+        rural: [62, 54, 70, 58, 44, 76],
+        urban: [81, 70, 85, 74, 63, 84],
+        coastal: [74, 68, 79, 69, 55, 81]
+    };
+    const subjects = ["Mathematics", "Science", "English", "Social Studies", "STEM Integration", "Literacy"];
+    let performanceChart = null;
+
+    // ======================== RENDER FUNCTIONS ========================
+    function buildResourceTiles() {
+        const container = document.getElementById("resourceGrid");
+        if (!container) return;
+        container.innerHTML = resourcesData.slice(0, 3).map(res => `
+            <div class="card">
+                <div class="resource-icon"><i class="fas ${res.icon}" style="font-size:1.8rem; color:#2c7da0;"></i></div>
+                <h3 style="margin: 0.7rem 0 0.3rem;">${res.title}</h3>
+                <div class="badge">${res.type}</div>
+                <div><span class="ts-code">🔑 ${res.ts}</span></div>
+                <select class="dropdown-select">
+                    <option>${res.level}</option>
+                    <option>Primary</option>
+                    <option>Secondary</option>
+                </select>
+                <button class="btn" style="width:100%;" data-ts="${res.ts}">Access Material <i class="fas fa-download"></i></button>
+            </div>
+        `).join("");
+        attachResourceEvents();
+    }
+
+    function buildStrategies() {
+        const grid = document.getElementById("strategiesGrid");
+        if (!grid) return;
+        grid.innerHTML = strategiesData.map(s => `
+            <div class="card">
+                <i class="fas fa-lightbulb" style="font-size:1.8rem; color:#e6a157;"></i>
+                <h3 style="margin:0.5rem 0;">${s.title}</h3>
+                <div class="badge">${s.tag}</div>
+                <p style="margin-top:0.7rem; color:#334155;">${s.description}</p>
+                <div class="badge" style="background:#e0f0e8;">Impact ${s.impact}</div>
+                <button class="btn-outline btn" style="margin-top:1rem;">View Strategy</button>
+            </div>
+        `).join("");
+    }
+
+    function buildForumPreview() {
+        const forumDiv = document.getElementById("forumPreview");
+        if (!forumDiv) return;
+        forumDiv.innerHTML = forumPosts.map(post => `
+            <div class="discussion-item">
+                <div class="discussion-avatar">${post.avatar}</div>
+                <div style="flex:1">
+                    <strong>${post.user}</strong> <span style="color:#5b6e8c;">in ${post.topic}</span>
+                    <p style="margin-top: 6px;">"${post.msg}"</p>
+                    <small><i class="far fa-heart"></i> ${post.likes} likes · <i class="far fa-comment"></i> ${post.replies} replies</small>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    function buildCurriculumSupport() {
+        const grid = document.getElementById("curriculumGrid");
+        if (!grid) return;
+        grid.innerHTML = curriculumCards.slice(0, 4).map(c => `
+            <div class="card" style="text-align:center;">
+                <i class="fas ${c.icon}" style="font-size:2rem; color:#2c7da0;"></i>
+                <h3 style="margin:0.7rem 0">${c.title}</h3>
+                <p>${c.description}</p>
+                <div class="badge">${c.type}</div>
+                <button class="btn-outline btn" style="margin-top:1rem;">View Resource</button>
+            </div>
+        `).join("");
+    }
+
+    function attachResourceEvents() {
+        document.querySelectorAll("[data-ts]").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const ts = btn.getAttribute("data-ts");
+                alert(`🔐 EduConnect: Accessing resource with TS# ${ts}\nIn production, this would download the verified material.`);
+            });
+        });
+    }
+
+    // Chart initialization
+    function initChart() {
+        const ctx = document.getElementById('performanceChart');
+        if (!ctx) return;
+        if (performanceChart) {
+            performanceChart.destroy();
+        }
+        performanceChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: subjects,
+                datasets: [{
+                    label: 'Performance Index (NATIONAL)',
+                    data: datasetMap.national,
+                    backgroundColor: 'rgba(44, 125, 160, 0.7)',
+                    borderRadius: 8,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: { position: 'top' },
+                    tooltip: { callbacks: { label: (ctx) => `Avg Score: ${ctx.raw}%` } }
+                },
+                scales: { y: { title: { display: true, text: 'Achievement (%)' }, min: 0, max: 100 } }
+            }
+        });
+    }
+
+    function setupChartFilters() {
+        const filterBtns = document.querySelectorAll('#dashboardFilters .filter-btn');
+        if (!filterBtns.length) return;
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const region = btn.getAttribute('data-region');
+                if (performanceChart) {
+                    performanceChart.data.datasets[0].data = datasetMap[region];
+                    performanceChart.data.datasets[0].label = `Performance Index (${region.toUpperCase()})`;
+                    performanceChart.update();
+                }
+            });
+        });
+    }
+
+    // Global search that redirects to resources page with query
+    function setupGlobalSearch() {
+        const searchBtn = document.getElementById("globalSearchBtn");
+        const searchInput = document.getElementById("globalSearchInput");
+        
+        function performSearch() {
+            const query = searchInput.value.trim();
+            if (!query) {
+                alert("Please enter a keyword or TS# to search resources.");
+                return;
+            }
+            // Redirect to resources page with search query as URL parameter
+            window.location.href = `resources.html?search=${encodeURIComponent(query)}`;
+        }
+        
+        searchBtn.addEventListener("click", performSearch);
+        searchInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") performSearch();
+        });
+    }
+
+    // Check for search query on resources page (if coming from search)
+    function checkForSearchQuery() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const searchQuery = urlParams.get('search');
+        if (searchQuery && window.location.pathname.includes('resources.html')) {
+            // Small delay to ensure DOM is ready
+            setTimeout(() => {
+                const filtered = resourcesData.filter(r => 
+                    r.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                    r.ts.toLowerCase().includes(searchQuery.toLowerCase())
+                );
+                if (filtered.length > 0) {
+                    const grid = document.getElementById("resourceGrid");
+                    if (grid && grid !== document.getElementById("resourceGrid")) {
+                        // If on resources page, show filtered results
+                        const mainContainer = document.querySelector('.container section:first-child .tiles-grid');
+                        if (mainContainer) {
+                            mainContainer.innerHTML = filtered.map(res => resourceCardHTML(res)).join("");
+                            attachResourceEvents();
+                        }
+                    }
+                }
+                const searchMsg = document.createElement('div');
+                const targetSection = document.querySelector('.container section:first-child h2');
+                if (targetSection && !document.getElementById('searchResultMsg')) {
+                    const msgDiv = document.createElement('div');
+                    msgDiv.id = 'searchResultMsg';
+                    msgDiv.style.marginBottom = '1rem';
+                    msgDiv.innerHTML = `<div class="badge" style="background:#2c7da0; color:white;">🔍 Showing results for "${searchQuery}"</div>`;
+                    targetSection.parentNode.insertBefore(msgDiv, targetSection.nextSibling);
+                }
+            }, 100);
+        }
+    }
+
+    function resourceCardHTML(res) {
+        return `
+            <div class="card">
+                <div class="resource-icon"><i class="fas ${res.icon}" style="font-size:1.8rem; color:#2c7da0;"></i></div>
+                <h3 style="margin: 0.7rem 0 0.3rem;">${res.title}</h3>
+                <div class="badge">${res.type}</div>
+                <div><span class="ts-code">🔑 ${res.ts}</span></div>
+                <select class="dropdown-select">
+                    <option>${res.level}</option>
+                    <option>Primary</option>
+                    <option>Secondary</option>
+                </select>
+                <button class="btn" style="width:100%;" data-ts="${res.ts}">Access Material <i class="fas fa-download"></i></button>
+            </div>
+        `;
+    }
+
+    // Initialize home page components
+    function initHomePage() {
+        buildResourceTiles();
+        buildStrategies();
+        buildForumPreview();
+        buildCurriculumSupport();
+        initChart();
+        setupChartFilters();
+        setupGlobalSearch();
+    }
+
+    // If on resources page, load full resource library
+    function initResourcesPage() {
+        const grid = document.getElementById("resourceGrid");
+        if (grid && window.location.pathname.includes('resources.html')) {
+            // Check if we have a full grid container (on resources page it's the same ID but we want all resources)
+            const urlParams = new URLSearchParams(window.location.search);
+            const searchQuery = urlParams.get('search');
+            let displayData = resourcesData;
+            if (searchQuery) {
+                displayData = resourcesData.filter(r => 
+                    r.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                    r.ts.toLowerCase().includes(searchQuery.toLowerCase())
+                );
+                const header = document.querySelector('.section-title');
+                if (header && !document.getElementById('searchBadge')) {
+                    const badgeSpan = document.createElement('div');
+                    badgeSpan.id = 'searchBadge';
+                    badgeSpan.innerHTML = `<span class="badge" style="background:#2c7da0; color:white; margin-left:1rem;">🔍 Results for: ${searchQuery}</span>`;
+                    header.appendChild(badgeSpan);
+                }
+            }
+            grid.innerHTML = displayData.map(res => resourceCardHTML(res)).join("");
+            attachResourceEvents();
+            
+            // Add upload button simulation
+            const profileDiv = document.querySelector('.teacher-profile-mini');
+            if (profileDiv) {
+                const uploadBtn = profileDiv.querySelector('#uploadMockBtn');
+                if (uploadBtn) {
+                    uploadBtn.addEventListener('click', () => alert("📤 Upload feature: Share your lesson plans, worksheets, and teaching resources with the community."));
+                }
+            }
+        }
+        setupGlobalSearch();
+    }
+
+    function initForumPage() {
+        const forumContainer = document.getElementById("forumFullContainer");
+        if (forumContainer && window.location.pathname.includes('forum.html')) {
+            forumContainer.innerHTML = forumPosts.map(post => `
+                <div class="discussion-item">
+                    <div class="discussion-avatar">${post.avatar}</div>
+                    <div style="flex:1">
+                        <strong>${post.user}</strong> <span style="color:#5b6e8c;">in ${post.topic}</span>
+                        <p style="margin-top: 6px;">"${post.msg}"</p>
+                        <small><i class="far fa-heart"></i> ${post.likes} likes · <i class="far fa-comment"></i> ${post.replies} replies</small>
+                    </div>
+                </div>
+            `).join("");
+            const newPostBtn = document.getElementById("newPostMockBtn");
+            if (newPostBtn) {
+                newPostBtn.addEventListener('click', () => alert("💬 Start a discussion: Share classroom strategies, ask questions, and connect with fellow teachers."));
+            }
+        }
+        setupGlobalSearch();
+    }
+
+    function initCurriculumPage() {
+        const grid = document.getElementById("curriculumFullGrid");
+        if (grid && window.location.pathname.includes('curriculum.html')) {
+            grid.innerHTML = curriculumCards.map(c => `
+                <div class="card" style="text-align:center;">
+                    <i class="fas ${c.icon}" style="font-size:2rem; color:#2c7da0;"></i>
+                    <h3 style="margin:0.7rem 0">${c.title}</h3>
+                    <p>${c.description}</p>
+                    <div class="badge">${c.type}</div>
+                    <button class="btn-outline btn" style="margin-top:1rem;">Access Guide</button>
+                </div>
+            `).join("");
+        }
+        setupGlobalSearch();
+    }
+
+    function initDataToolPage() {
+        const chartCanvas = document.getElementById('performanceChartCanvas');
+        if (chartCanvas && window.location.pathname.includes('data-tool.html')) {
+            let chart;
+            const ctx = chartCanvas.getContext('2d');
+            chart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: subjects,
+                    datasets: [{
+                        label: 'Performance Index (NATIONAL)',
+                        data: datasetMap.national,
+                        backgroundColor: 'rgba(44, 125, 160, 0.7)',
+                        borderRadius: 8,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: { legend: { position: 'top' }, tooltip: { callbacks: { label: (ctx) => `Avg Score: ${ctx.raw}%` } } },
+                    scales: { y: { title: { display: true, text: 'Achievement (%)' }, min: 0, max: 100 } }
+                }
+            });
+            const filterBtns = document.querySelectorAll('#dashboardFiltersTool .filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const region = btn.getAttribute('data-region');
+                    chart.data.datasets[0].data = datasetMap[region];
+                    chart.data.datasets[0].label = `Performance Index (${region.toUpperCase()})`;
+                    chart.update();
+                });
+            });
+        }
+        setupGlobalSearch();
+    }
+
+    // Route initialization based on current page
+    const path = window.location.pathname;
+    if (path.includes('resources.html')) {
+        initResourcesPage();
+    } else if (path.includes('forum.html')) {
+        initForumPage();
+    } else if (path.includes('curriculum.html')) {
+        initCurriculumPage();
+    } else if (path.includes('data-tool.html')) {
+        initDataToolPage();
+    } else {
+        initHomePage();
+    }
+    
+    // Active nav link highlighting
+    const currentPage = path.split('/').pop() || 'index.html';
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        const href = link.getAttribute('href');
+        if (href === currentPage || (currentPage === 'index.html' && href === 'index.html') || (currentPage === '' && href === 'index.html')) {
+            link.classList.add('active');
+        } else if (currentPage === '' && href === 'index.html') {
+            link.classList.add('active');
+        } else if (href === currentPage) {
+            link.classList.add('active');
+        }
+    });
+</script>
+
+<!-- Note: This is a multi-page application with separate HTML pages.
+     Each link (Resource Library, Teacher Forum, Curriculum Hub, Data Tool)
+     navigates to a fully separate HTML page while maintaining consistent styling.
+     For this demo, the same file handles all pages via conditional rendering,
+     but in production these would be separate .html files with shared CSS/JS. -->
+</body>
+</html>

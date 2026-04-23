@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>EduConnect · Resource Library</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .site-header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03), 0 1px 2px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(2px);
+            background: rgba(255,255,255,0.96);
+        }
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 1rem 0;
+            gap: 1rem;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.6rem;
+            letter-spacing: -0.5px;
+            color: #1e3a8a;
+        }
+        .logo i { font-size: 2rem; color: #3b82f6; }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            font-weight: 500;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #1e293b;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover, .nav-links a.active { color: #3b82f6; }
+        .search-bar {
+            display: flex;
+            background: #f1f5f9;
+            border-radius: 60px;
+            padding: 0.45rem 0.8rem;
+            align-items: center;
+            gap: 8px;
+        }
+        .search-bar input {
+            border: none;
+            background: transparent;
+            padding: 0.4rem 0;
+            font-size: 0.9rem;
+            outline: none;
+            width: 180px;
+        }
+        .search-bar button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #475569;
+        }
+        section { padding: 3rem 0; }
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .page-subhead {
+            font-size: 1.2rem;
+            color: #475569;
+            margin-bottom: 2rem;
+        }
+        .filter-bar {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            align-items: center;
+        }
+        .filter-select {
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-family: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        .search-box {
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-family: inherit;
+            font-size: 0.95rem;
+            flex: 1;
+            min-width: 200px;
+        }
+        .tiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.8rem;
+        }
+        .resource-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.8rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 4px rgba(0,0,0,0.05);
+            transition: all 0.25s;
+            border: 1px solid #eef2ff;
+        }
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+            border-color: #cbd5e1;
+        }
+        .resource-icon {
+            font-size: 2.5rem;
+            color: #3b82f6;
+            margin-bottom: 1rem;
+        }
+        .resource-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+        }
+        .badge {
+            background: #e0e7ff;
+            color: #1e3a8a;
+            border-radius: 40px;
+            padding: 0.25rem 0.8rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 0.75rem;
+        }
+        .ts-code {
+            font-family: monospace;
+            background: #f1f5f9;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin: 0.5rem 0;
+        }
+        .dropdown-select {
+            width: 100%;
+            padding: 0.6rem;
+            border-radius: 40px;
+            border: 1px solid #cbd5e1;
+            margin: 0.75rem 0;
+            font-family: inherit;
+        }
+        .btn {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #3b82f6;
+            color: #3b82f6;
+        }
+        .btn-outline:hover {
+            background: #3b82f6;
+            color: white;
+        }
+        .btn:hover {
+            background: #2563eb;
+        }
+        .footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 2.5rem 0;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .stats-banner {
+            background: linear-gradient(135deg, #eef2ff 0%, #ffffff 100%);
+            border-radius: 24px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            border: 1px solid #e2e8f0;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+        .stat-label {
+            color: #475569;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; align-items: stretch; }
+            .nav-links { justify-content: center; }
+            .page-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <i class="fas fa-chalkboard-user"></i>
+                <span>EduConnect</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="resources.html" class="active">Resource Library</a>
+                <a href="forum.html">Teacher Forum</a>
+                <a href="curriculum.html">Curriculum Hub</a>
+                <a href="data-tool.html">Data Tool</a>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Search by TS#, title..." id="globalSearch">
+                <button id="globalSearchBtn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <section>
+            <h1 class="page-title">
+                <i class="fas fa-box-open" style="color: #3b82f6;"></i>
+                Resource Library
+            </h1>
+            <p class="page-subhead">Access teacher's books, learner materials, charts, and lesson plans — every resource has a unique TS# for easy tracking.</p>
+            
+            <!-- Stats Banner -->
+            <div class="stats-banner">
+                <div class="stat-item">
+                    <div class="stat-number" id="totalResources">24</div>
+                    <div class="stat-label">Total Resources</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Teacher Books</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Learner Books</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10</div>
+                    <div class="stat-label">Lesson Plans</div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filter-bar">
+                <select class="filter-select" id="levelFilter">
+                    <option value="all">📚 All Levels</option>
+                    <option value="Primary">Primary</option>
+                    <option value="Secondary">Secondary</option>
+                </select>
+                <select class="filter-select" id="typeFilter">
+                    <option value="all">📂 All Types</option>
+                    <option value="Teacher Book">Teacher Book</option>
+                    <option value="Learner Book">Learner Book</option>
+                    <option value="Charts">Charts</option>
+                    <option value="Lesson Plan">Lesson Plan</option>
+                </select>
+                <select class="filter-select" id="subjectFilter">
+                    <option value="all">🔬 All Subjects</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Science">Science</option>
+                    <option value="English">English</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Biology">Biology</option>
+                </select>
+                <input type="text" placeholder="🔍 Filter by TS# or keyword" id="searchInput" class="search-box">
+                <button class="btn-outline btn" id="resetFilters"><i class="fas fa-undo-alt"></i> Reset</button>
+            </div>
+
+            <!-- Resource Grid -->
+            <div class="tiles-grid" id="resourceGrid"></div>
+            
+            <!-- Pagination -->
+            <div style="display: flex; justify-content: center; gap: 0.5rem; margin-top: 2.5rem;">
+                <button class="btn-outline btn" disabled><i class="fas fa-chevron-left"></i> Previous</button>
+                <button class="btn" style="background: #3b82f6;">1</button>
+                <button class="btn-outline btn">2</button>
+                <button class="btn-outline btn">3</button>
+                <button class="btn-outline btn">Next <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2025 EduConnect — Bridging Gaps, Empowering Educators.  |  Accessible teaching for every classroom.</p>
+        <p style="margin-top: 0.5rem;"><i class="fas fa-envelope"></i> support@educonnect.org  |  <i class="fas fa-phone"></i> Unique TS# support 24/7</p>
+    </div>
+</footer>
+
+<script>
+    // Extended Resources Data
+    const resourcesData = [
+        { title: "Teacher's Book (Math G7)", type: "Teacher Book", ts: "TS-MATH-421", level: "Primary", subject: "Mathematics", icon: "fa-book-open", downloads: 1245 },
+        { title: "Learner's Book - Science", type: "Learner Book", ts: "TS-SCI-893", level: "Secondary", subject: "Science", icon: "fa-graduation-cap", downloads: 892 },
+        { title: "STEM Charts Set", type: "Charts", ts: "TS-STEM-112", level: "All", subject: "Science", icon: "fa-chart-simple", downloads: 567 },
+        { title: "Lesson Plan: Fractions", type: "Lesson Plan", ts: "TS-LP-045", level: "Primary", subject: "Mathematics", icon: "fa-file-alt", downloads: 2341 },
+        { title: "Teacher's Book (Physics)", type: "Teacher Book", ts: "TS-PHY-672", level: "Secondary", subject: "Physics", icon: "fa-flask", downloads: 678 },
+        { title: "Interactive Grammar Charts", type: "Charts", ts: "TS-GRA-556", level: "Primary", subject: "English", icon: "fa-language", downloads: 1567 },
+        { title: "Secondary Biology Learner's", type: "Learner Book", ts: "TS-BIO-334", level: "Secondary", subject: "Biology", icon: "fa-leaf", downloads: 445 },
+        { title: "Lesson Plan: Electricity", type: "Lesson Plan", ts: "TS-LP-882", level: "Secondary", subject: "Physics", icon: "fa-bolt", downloads: 923 },
+        { title: "Teacher's Book (English G8)", type: "Teacher Book", ts: "TS-ENG-789", level: "Secondary", subject: "English", icon: "fa-book", downloads: 567 },
+        { title: "Primary Science Charts", type: "Charts", ts: "TS-SCI-445", level: "Primary", subject: "Science", icon: "fa-flask", downloads: 1234 },
+        { title: "Lesson Plan: Algebra", type: "Lesson Plan", ts: "TS-LP-234", level: "Secondary", subject: "Mathematics", icon: "fa-square-root-alt", downloads: 890 },
+        { title: "Learner's Book - Mathematics", type: "Learner Book", ts: "TS-MATH-567", level: "Primary", subject: "Mathematics", icon: "fa-calculator", downloads: 1678 }
+    ];
+
+    let currentFiltered = [...resourcesData];
+
+    function renderResourceGrid(resources) {
+        const grid = document.getElementById('resourceGrid');
+        document.getElementById('totalResources').textContent = resources.length;
+        
+        grid.innerHTML = resources.map(res => `
+            <div class="resource-card">
+                <div class="resource-icon"><i class="fas ${res.icon}"></i></div>
+                <h3>${res.title}</h3>
+                <div class="badge">${res.type}</div>
+                <div><span class="ts-code">🔑 TS#: ${res.ts}</span></div>
+                <div style="margin: 0.5rem 0; color: #64748b; font-size: 0.9rem;">
+                    <i class="fas fa-tag"></i> ${res.subject} · <i class="fas fa-download"></i> ${res.downloads}
+                </div>
+                <select class="dropdown-select" aria-label="Select level">
+                    <option ${res.level === 'Primary' ? 'selected' : ''}>Primary</option>
+                    <option ${res.level === 'Secondary' ? 'selected' : ''}>Secondary</option>
+                    <option ${res.level === 'All' ? 'selected' : ''}>All</option>
+                </select>
+                <button class="btn" style="width:100%; margin-top:0.5rem;" onclick="alert('🔐 Accessing ${res.ts}: Download would start in production.')">
+                    <i class="fas fa-download"></i> Access Material
+                </button>
+            </div>
+        `).join('');
+    }
+
+    function filterResources() {
+        const level = document.getElementById('levelFilter').value;
+        const type = document.getElementById('typeFilter').value;
+        const subject = document.getElementById('subjectFilter').value;
+        const query = document.getElementById('searchInput').value.toLowerCase();
+        
+        const filtered = resourcesData.filter(r => {
+            if (level !== 'all' && r.level !== level && r.level !== 'All') return false;
+            if (type !== 'all' && r.type !== type) return false;
+            if (subject !== 'all' && r.subject !== subject) return false;
+            if (query && !r.title.toLowerCase().includes(query) && !r.ts.toLowerCase().includes(query)) return false;
+            return true;
+        });
+        
+        currentFiltered = filtered;
+        renderResourceGrid(filtered);
+    }
+
+    // Event Listeners
+    document.getElementById('levelFilter').addEventListener('change', filterResources);
+    document.getElementById('typeFilter').addEventListener('change', filterResources);
+    document.getElementById('subjectFilter').addEventListener('change', filterResources);
+    document.getElementById('searchInput').addEventListener('input', filterResources);
+    document.getElementById('resetFilters').addEventListener('click', () => {
+        document.getElementById('levelFilter').value = 'all';
+        document.getElementById('typeFilter').value = 'all';
+        document.getElementById('subjectFilter').value = 'all';
+        document.getElementById('searchInput').value = '';
+        filterResources();
+    });
+
+    document.getElementById('globalSearchBtn').addEventListener('click', () => {
+        const query = document.getElementById('globalSearch').value;
+        if (query) {
+            document.getElementById('searchInput').value = query;
+            filterResources();
+            alert(`Searching for "${query}" across all resources...`);
+        }
+    });
+
+    // Initial render
+    renderResourceGrid(resourcesData);
+</script>
+
+</body>
+</html>

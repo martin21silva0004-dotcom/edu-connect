@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>EduConnect · Teacher Forum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .site-header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03), 0 1px 2px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(2px);
+            background: rgba(255,255,255,0.96);
+        }
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 1rem 0;
+            gap: 1rem;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.6rem;
+            letter-spacing: -0.5px;
+            color: #1e3a8a;
+        }
+        .logo i { font-size: 2rem; color: #3b82f6; }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            font-weight: 500;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #1e293b;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover, .nav-links a.active { color: #3b82f6; }
+        .search-bar {
+            display: flex;
+            background: #f1f5f9;
+            border-radius: 60px;
+            padding: 0.45rem 0.8rem;
+            align-items: center;
+            gap: 8px;
+        }
+        .search-bar input {
+            border: none;
+            background: transparent;
+            padding: 0.4rem 0;
+            font-size: 0.9rem;
+            outline: none;
+            width: 180px;
+        }
+        .search-bar button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #475569;
+        }
+        section { padding: 3rem 0; }
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .page-subhead {
+            font-size: 1.2rem;
+            color: #475569;
+            margin-bottom: 2rem;
+        }
+        .forum-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 2rem;
+        }
+        .forum-main {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+            border: 1px solid #eef2ff;
+        }
+        .forum-sidebar {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+            border: 1px solid #eef2ff;
+            height: fit-content;
+        }
+        .new-post-btn {
+            width: 100%;
+            margin-bottom: 1.5rem;
+        }
+        .filter-bar {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+            align-items: center;
+        }
+        .filter-select {
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-family: inherit;
+        }
+        .discussion-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid #eef2ff;
+        }
+        .discussion-item:last-child { border-bottom: none; }
+        .avatar {
+            width: 48px;
+            height: 48px;
+            background: #dbeafe;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #1e40af;
+            flex-shrink: 0;
+        }
+        .discussion-content { flex: 1; }
+        .discussion-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.3rem;
+        }
+        .topic-badge {
+            background: #e0e7ff;
+            color: #1e3a8a;
+            border-radius: 40px;
+            padding: 0.2rem 0.7rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .discussion-meta {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+        .btn {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #3b82f6;
+            color: #3b82f6;
+        }
+        .btn-outline:hover { background: #3b82f6; color: white; }
+        .btn:hover { background: #2563eb; }
+        .trending-item {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eef2ff;
+        }
+        .trending-item:last-child { border-bottom: none; }
+        .footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 2.5rem 0;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; align-items: stretch; }
+            .nav-links { justify-content: center; }
+            .forum-layout { grid-template-columns: 1fr; }
+            .page-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <i class="fas fa-chalkboard-user"></i>
+                <span>EduConnect</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="resources.html">Resource Library</a>
+                <a href="forum.html" class="active">Teacher Forum</a>
+                <a href="curriculum.html">Curriculum Hub</a>
+                <a href="data-tool.html">Data Tool</a>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Search discussions...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <section>
+            <h1 class="page-title">
+                <i class="fas fa-comments" style="color: #3b82f6;"></i>
+                Teacher Forum
+            </h1>
+            <p class="page-subhead">Connect with fellow educators, share strategies, and discuss challenges in the classroom.</p>
+            
+            <div class="forum-layout">
+                <!-- Main Forum Content -->
+                <div class="forum-main">
+                    <button class="btn new-post-btn" onclick="alert('📝 New discussion form would open here.')">
+                        <i class="fas fa-plus-circle"></i> Start New Discussion
+                    </button>
+                    
+                    <div class="filter-bar">
+                        <select class="filter-select" id="topicFilter">
+                            <option value="all">All Topics</option>
+                            <option value="Primary Math">Primary Math</option>
+                            <option value="Secondary STEM">Secondary STEM</option>
+                            <option value="Curriculum Support">Curriculum Support</option>
+                            <option value="Classroom Management">Classroom Management</option>
+                            <option value="Assessment">Assessment</option>
+                        </select>
+                        <select class="filter-select" id="sortFilter">
+                            <option value="recent">Most Recent</option>
+                            <option value="popular">Most Popular</option>
+                            <option value="unanswered">Unanswered</option>
+                        </select>
+                    </div>
+                    
+                    <div id="discussionsContainer"></div>
+                    
+                    <div class="pagination">
+                        <button class="btn-outline btn" disabled><i class="fas fa-chevron-left"></i> Previous</button>
+                        <button class="btn" style="background: #3b82f6;">1</button>
+                        <button class="btn-outline btn">2</button>
+                        <button class="btn-outline btn">3</button>
+                        <button class="btn-outline btn">4</button>
+                        <button class="btn-outline btn">5</button>
+                        <button class="btn-outline btn">Next <i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Sidebar -->
+                <div class="forum-sidebar">
+                    <h3 style="margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-fire" style="color: #f59e0b;"></i> Trending Discussions
+                    </h3>
+                    <div id="trendingContainer"></div>
+                    
+                    <h3 style="margin: 1.5rem 0 1rem; display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-users" style="color: #3b82f6;"></i> Active Members
+                    </h3>
+                    <div id="membersContainer"></div>
+                    
+                    <h3 style="margin: 1.5rem 0 1rem;">
+                        <i class="fas fa-tags"></i> Popular Tags
+                    </h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                        <span class="topic-badge" style="cursor: pointer;">#STEM</span>
+                        <span class="topic-badge" style="cursor: pointer;">#Literacy</span>
+                        <span class="topic-badge" style="cursor: pointer;">#Assessment</span>
+                        <span class="topic-badge" style="cursor: pointer;">#RemoteLearning</span>
+                        <span class="topic-badge" style="cursor: pointer;">#Curriculum</span>
+                        <span class="topic-badge" style="cursor: pointer;">#MathAnxiety</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2025 EduConnect — Bridging Gaps, Empowering Educators.  |  Accessible teaching for every classroom.</p>
+        <p style="margin-top: 0.5rem;"><i class="fas fa-envelope"></i> support@educonnect.org  |  Join our community of 5,000+ educators</p>
+    </div>
+</footer>
+
+<script>
+    const forumDiscussions = [
+        {
+            user: "Mrs. Achieng", 
+            avatar: "MA", 
+            title: "Used TS-MATH-421 and fractions clicked in one week! Any other tips?",
+            msg: "My Grade 7 learners finally understood fractions after using the manipulatives suggested. What other strategies work for you?",
+            likes: 24, 
+            replies: 8,
+            views: 156,
+            topic: "Primary Math",
+            time: "2 hours ago"
+        },
+        {
+            user: "Mr. Kamau", 
+            avatar: "MK", 
+            title: "STEM charts transformed my physics lab - learners now love experiments!",
+            msg: "The visual aids made abstract concepts concrete. My students are now asking for more lab time!",
+            likes: 42, 
+            replies: 12,
+            views: 289,
+            topic: "Secondary STEM",
+            time: "5 hours ago"
+        },
+        {
+            user: "Ms. Tendai", 
+            avatar: "MT", 
+            title: "Blended learning strategies that work in low-resource settings",
+            msg: "Sharing my experience with flipped classroom using offline materials. Happy to share resources!",
+            likes: 17, 
+            replies: 5,
+            views: 134,
+            topic: "Curriculum Support",
+            time: "1 day ago"
+        },
+        {
+            user: "Dr. Okafor", 
+            avatar: "DO", 
+            title: "Phonics-based literacy program showing 30% improvement",
+            msg: "After implementing structured phonics with peer tutoring, reading scores improved dramatically.",
+            likes: 31, 
+            replies: 6,
+            views: 203,
+            topic: "Primary Math",
+            time: "2 days ago"
+        },
+        {
+            user: "Mr. Banda", 
+            avatar: "MB", 
+            title: "Seeking physics assessment ideas for electricity unit",
+            msg: "Looking for creative ways to assess understanding of circuits and electricity concepts.",
+            likes: 9, 
+            replies: 3,
+            views: 78,
+            topic: "Secondary STEM",
+            time: "3 days ago"
+        },
+        {
+            user: "Prof. Wanjiku", 
+            avatar: "PW", 
+            title: "Formative assessment techniques that save time",
+            msg: "Quick exit tickets and peer assessment have been game-changers. What's your go-to method?",
+            likes: 28, 
+            replies: 14,
+            views: 312,
+            topic: "Assessment",
+            time: "4 days ago"
+        }
+    ];
+
+    const trendingDiscussions = [
+        { title: "STEM engagement in rural areas", replies: 34, views: 567 },
+        { title: "Curriculum transition challenges", replies: 28, views: 432 },
+        { title: "Remote teaching success stories", replies: 45, views: 789 },
+        { title: "Managing large classes effectively", replies: 23, views: 345 }
+    ];
+
+    const activeMembers = [
+        { name: "Mrs. Achieng", posts: 156, avatar: "MA" },
+        { name: "Mr. Kamau", posts: 234, avatar: "MK" },
+        { name: "Dr. Okafor", posts: 189, avatar: "DO" },
+        { name: "Prof. Wanjiku", posts: 312, avatar: "PW" },
+        { name: "Ms. Tendai", posts: 87, avatar: "MT" }
+    ];
+
+    function renderDiscussions(discussions) {
+        const container = document.getElementById('discussionsContainer');
+        container.innerHTML = discussions.map(d => `
+            <div class="discussion-item">
+                <div class="avatar">${d.avatar}</div>
+                <div class="discussion-content">
+                    <div class="discussion-header">
+                        <strong>${d.user}</strong>
+                        <span class="topic-badge">${d.topic}</span>
+                        <span style="color: #94a3b8; font-size: 0.8rem; margin-left: auto;">${d.time}</span>
+                    </div>
+                    <h4 style="margin: 0.3rem 0; font-size: 1.1rem;">${d.title}</h4>
+                    <p style="color: #475569; font-size: 0.9rem;">${d.msg}</p>
+                    <div class="discussion-meta">
+                        <span><i class="far fa-heart"></i> ${d.likes} likes</span>
+                        <span><i class="far fa-comment"></i> ${d.replies} replies</span>
+                        <span><i class="far fa-eye"></i> ${d.views} views</span>
+                        <button class="btn-outline btn" style="padding: 0.2rem 0.8rem; font-size: 0.8rem; margin-left: auto;" 
+                                onclick="alert('💬 View full discussion: ${d.title}')">
+                            View Discussion
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderTrending() {
+        const container = document.getElementById('trendingContainer');
+        container.innerHTML = trendingDiscussions.map(t => `
+            <div class="trending-item">
+                <div style="font-weight: 500; margin-bottom: 0.3rem;">${t.title}</div>
+                <div style="color: #64748b; font-size: 0.85rem;">
+                    <i class="far fa-comment"></i> ${t.replies} replies · 
+                    <i class="far fa-eye"></i> ${t.views} views
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderMembers() {
+        const container = document.getElementById('membersContainer');
+        container.innerHTML = activeMembers.map(m => `
+            <div style="display: flex; align-items: center; gap: 0.8rem; padding: 0.5rem 0;">
+                <div class="avatar" style="width: 36px; height: 36px; font-size: 0.9rem;">${m.avatar}</div>
+                <div>
+                    <div style="font-weight: 500;">${m.name}</div>
+                    <div style="color: #64748b; font-size: 0.8rem;">${m.posts} posts</div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Filter functionality
+    document.getElementById('topicFilter').addEventListener('change', (e) => {
+        const topic = e.target.value;
+        const filtered = topic === 'all' ? forumDiscussions : forumDiscussions.filter(d => d.topic === topic);
+        renderDiscussions(filtered);
+    });
+
+    document.getElementById('sortFilter').addEventListener('change', (e) => {
+        const sort = e.target.value;
+        let sorted = [...forumDiscussions];
+        if (sort === 'popular') sorted.sort((a, b) => b.likes - a.likes);
+        if (sort === 'recent') sorted.sort((a, b) => new Date(b.time) - new Date(a.time));
+        renderDiscussions(sorted);
+    });
+
+    // Initial renders
+    renderDiscussions(forumDiscussions);
+    renderTrending();
+    renderMembers();
+</script>
+
+</body>
+</html>

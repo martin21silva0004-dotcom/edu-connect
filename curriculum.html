@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>EduConnect · Curriculum Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .site-header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03), 0 1px 2px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(2px);
+            background: rgba(255,255,255,0.96);
+        }
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 1rem 0;
+            gap: 1rem;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.6rem;
+            letter-spacing: -0.5px;
+            color: #1e3a8a;
+        }
+        .logo i { font-size: 2rem; color: #3b82f6; }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            font-weight: 500;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #1e293b;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover, .nav-links a.active { color: #3b82f6; }
+        .search-bar {
+            display: flex;
+            background: #f1f5f9;
+            border-radius: 60px;
+            padding: 0.45rem 0.8rem;
+            align-items: center;
+            gap: 8px;
+        }
+        .search-bar input {
+            border: none;
+            background: transparent;
+            padding: 0.4rem 0;
+            font-size: 0.9rem;
+            outline: none;
+            width: 180px;
+        }
+        .search-bar button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #475569;
+        }
+        section { padding: 3rem 0; }
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .page-subhead {
+            font-size: 1.2rem;
+            color: #475569;
+            margin-bottom: 2rem;
+        }
+        .curriculum-nav {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 0.75rem;
+            border-radius: 60px;
+            border: 1px solid #e2e8f0;
+        }
+        .curriculum-tab {
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .curriculum-tab.active {
+            background: #3b82f6;
+            color: white;
+        }
+        .tiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.8rem;
+        }
+        .curriculum-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.8rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 4px rgba(0,0,0,0.05);
+            transition: all 0.25s;
+            border: 1px solid #eef2ff;
+            text-align: center;
+        }
+        .curriculum-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+        }
+        .card-icon {
+            font-size: 2.5rem;
+            color: #3b82f6;
+            margin-bottom: 1rem;
+        }
+        .curriculum-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+        }
+        .badge {
+            background: #e0e7ff;
+            color: #1e3a8a;
+            border-radius: 40px;
+            padding: 0.25rem 0.8rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+            margin: 0.5rem 0;
+        }
+        .btn {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #3b82f6;
+            color: #3b82f6;
+        }
+        .btn-outline:hover { background: #3b82f6; color: white; }
+        .btn:hover { background: #2563eb; }
+        .featured-section {
+            background: linear-gradient(135deg, #eef2ff 0%, #ffffff 100%);
+            border-radius: 24px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid #e2e8f0;
+        }
+        .footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 2.5rem 0;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; align-items: stretch; }
+            .nav-links { justify-content: center; }
+            .page-title { font-size: 2rem; }
+            .curriculum-nav { border-radius: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <i class="fas fa-chalkboard-user"></i>
+                <span>EduConnect</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="resources.html">Resource Library</a>
+                <a href="forum.html">Teacher Forum</a>
+                <a href="curriculum.html" class="active">Curriculum Hub</a>
+                <a href="data-tool.html">Data Tool</a>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Search curriculum...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <section>
+            <h1 class="page-title">
+                <i class="fas fa-book-open" style="color: #3b82f6;"></i>
+                Curriculum Hub
+            </h1>
+            <p class="page-subhead">Comprehensive guides, playbooks, and toolkits aligned with national curriculum frameworks.</p>
+            
+            <!-- Featured Guide -->
+            <div class="featured-section">
+                <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                    <div style="font-size: 3rem; color: #3b82f6;"><i class="fas fa-star"></i></div>
+                    <div style="flex: 1;">
+                        <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">New Curriculum Transition Guide 2025</h2>
+                        <p style="color: #475569; margin-bottom: 1rem;">Everything you need to know about transitioning to the competency-based curriculum. Includes lesson planning templates, assessment rubrics, and implementation timelines.</p>
+                        <button class="btn" onclick="alert('📘 Downloading Curriculum Transition Guide...')">
+                            <i class="fas fa-download"></i> Download Full Guide
+                        </button>
+                        <button class="btn-outline btn" style="margin-left: 1rem;" onclick="alert('👀 Preview mode: Viewing guide overview')">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tabs -->
+            <div class="curriculum-nav">
+                <button class="curriculum-tab active" data-category="all">All Resources</button>
+                <button class="curriculum-tab" data-category="guides">Guides</button>
+                <button class="curriculum-tab" data-category="playbooks">Playbooks</button>
+                <button class="curriculum-tab" data-category="toolkits">Toolkits</button>
+                <button class="curriculum-tab" data-category="templates">Templates</button>
+            </div>
+            
+            <!-- Curriculum Grid -->
+            <div class="tiles-grid" id="curriculumGrid"></div>
+        </section>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2025 EduConnect — Bridging Gaps, Empowering Educators.  |  Accessible teaching for every classroom.</p>
+        <p style="margin-top: 0.5rem;"><i class="fas fa-envelope"></i> curriculum@educonnect.org  |  Aligned with national standards</p>
+    </div>
+</footer>
+
+<script>
+    const curriculumResources = [
+        { 
+            title: "New Curriculum Transition Guide", 
+            type: "Guide", 
+            category: "guides",
+            icon: "fa-map", 
+            description: "Step-by-step framework for competency-based curriculum implementation.",
+            pages: 45,
+            format: "PDF + Video"
+        },
+        { 
+            title: "Blended Learning Playbook", 
+            type: "Video + PDF", 
+            category: "playbooks",
+            icon: "fa-laptop", 
+            description: "Practical integration of offline/online methods for diverse classrooms.",
+            pages: 32,
+            format: "PDF + Video Series"
+        },
+        { 
+            title: "Teaching Aids Toolkit", 
+            type: "Toolkit", 
+            category: "toolkits",
+            icon: "fa-toolbox", 
+            description: "DIY materials and low-cost resources for under-resourced classrooms.",
+            pages: 28,
+            format: "PDF"
+        },
+        { 
+            title: "FAQs: Curriculum Reforms", 
+            type: "FAQ", 
+            category: "guides",
+            icon: "fa-circle-question", 
+            description: "Answers to common questions about curriculum transitions.",
+            pages: 15,
+            format: "PDF"
+        },
+        { 
+            title: "Assessment Strategies Guide", 
+            type: "Guide", 
+            category: "guides",
+            icon: "fa-clipboard-list", 
+            description: "Formative and summative methods aligned with new standards.",
+            pages: 38,
+            format: "PDF + Templates"
+        },
+        { 
+            title: "Differentiated Instruction Playbook", 
+            type: "Playbook", 
+            category: "playbooks",
+            icon: "fa-users", 
+            description: "Strategies for meeting diverse learner needs in one classroom.",
+            pages: 42,
+            format: "PDF + Case Studies"
+        },
+        { 
+            title: "Lesson Planning Templates", 
+            type: "Templates", 
+            category: "templates",
+            icon: "fa-file-alt", 
+            description: "Editable templates aligned with competency-based curriculum.",
+            pages: 12,
+            format: "Word + Google Docs"
+        },
+        { 
+            title: "STEM Integration Toolkit", 
+            type: "Toolkit", 
+            category: "toolkits",
+            icon: "fa-microscope", 
+            description: "Hands-on STEM activities using locally available materials.",
+            pages: 55,
+            format: "PDF + Video"
+        },
+        { 
+            title: "Rubrics and Scoring Guides", 
+            type: "Templates", 
+            category: "templates",
+            icon: "fa-table", 
+            description: "Ready-to-use rubrics for all subjects and grade levels.",
+            pages: 24,
+            format: "Excel + PDF"
+        }
+    ];
+
+    function renderCurriculumGrid(category = 'all') {
+        const grid = document.getElementById('curriculumGrid');
+        const filtered = category === 'all' 
+            ? curriculumResources 
+            : curriculumResources.filter(r => r.category === category);
+        
+        grid.innerHTML = filtered.map(r => `
+            <div class="curriculum-card">
+                <div class="card-icon"><i class="fas ${r.icon}"></i></div>
+                <h3>${r.title}</h3>
+                <p style="color: #475569; margin-bottom: 0.75rem;">${r.description}</p>
+                <div class="badge">${r.type}</div>
+                <div style="margin: 0.75rem 0; color: #64748b; font-size: 0.9rem;">
+                    <i class="far fa-file"></i> ${r.pages} pages · <i class="fas fa-download"></i> ${r.format}
+                </div>
+                <button class="btn-outline btn" style="width: 100%;" onclick="alert('📚 Accessing: ${r.title}')">
+                    View Resource <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        `).join('');
+    }
+
+    // Tab functionality
+    document.querySelectorAll('.curriculum-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.curriculum-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const category = tab.dataset.category;
+            renderCurriculumGrid(category);
+        });
+    });
+
+    // Initial render
+    renderCurriculumGrid();
+</script>
+
+</body>
+</html>
